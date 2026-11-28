@@ -13,9 +13,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <link rel="stylesheet" href="style.css?v=202611261430">
-<link rel="stylesheet" href="nba.css?v=202611261430">
+<link rel="stylesheet" href="nba.css?v=202611281800">
+<link rel="stylesheet" href="/site.css?v=20261128">
 </head>
-<body data-page="week">
+<body data-page="week" data-frame="1">
 <script src="/site-bar.js" data-shell="2"></script>
 <header class="topbar">
   <h1><a href="index.html" class="home-link">NBA Matchups</a></h1>
@@ -28,17 +29,20 @@
   <a href="/" class="league-link no-print">All boards</a>
 </header>
 
-<main id="app">
-  <section class="week-head">
+<main id="app" class="wgb-page">
+  <div class="wgb-title">
     <div>
-      <h2 id="weekTitle" class="week-title">Tonight's Matchups</h2>
-      <p id="weekSub" class="week-sub"></p>
+      <div class="wgb-eyebrow">Basketball · NBA</div>
+      <h1 id="weekTitle" class="wgb-h1">NBA matchups</h1>
+      <p id="weekSub" class="wgb-lede"></p>
     </div>
-    <div class="week-filters">
-      <input id="teamSearch" type="search" placeholder="Find a team" aria-label="Find a team">
-      <select id="confFilter" aria-label="Conference or division"></select>
-    </div>
-  </section>
+    <a class="wgb-how no-print" href="how-to-read.html">New here? How to read this page</a>
+  </div>
+  <div id="pageControls" class="page-controls no-print">
+    <span class="week-slot"></span>
+    <input id="teamSearch" type="search" placeholder="Find a team" aria-label="Find a team">
+    <select id="confFilter" aria-label="Conference or division"></select>
+  </div>
   <div id="gameList"><div class="empty-note">Loading games...</div></div>
 </main>
 
@@ -47,9 +51,9 @@
 </footer>
 
 <script src="teamcolors.js?v=202611172030"></script>
-<script src="common.js?v=202611172030"></script>
+<script src="common.js?v=202611281800"></script>
 <script src="live.js?v=202611172030"></script>
 <script src="insights.js?v=202611281900"></script>
-<script src="matchups.js?v=202611281900"></script>
+<script src="matchups.js?v=202611281800"></script>
 </body>
 </html>

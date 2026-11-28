@@ -40,8 +40,49 @@ function fmtDay(d, opts) {
   return new Date(d + "T12:00:00").toLocaleDateString(undefined, opts || { weekday: "long", month: "short", day: "numeric" });
 }
 
+// A page on the shared frame (a #pageControls row under its title; rhyman7.github.io's DESIGN.md)
+// has no header row of its own on screen, so the day control is built into that row: on a
+// computer a stepper (previous day, a list of the days, next day), on a phone the date strip.
+function initDayPicker(host) {
+  if (host.querySelector(".weekbox")) return;
+  const page = document.body.dataset.page, days = daysOnStrip();
+  if (!days.length) return;
+  const shown = page === "week" ? VIEW_DATE : null;
+  const cur = shown != null && days.includes(shown) ? shown : DATA.slateDate;
+  const count = d => { const n = DATA.games.filter(g => g.date === d).length; return `${n} game${n === 1 ? "" : "s"}`; };
+  const at = days.indexOf(cur), prev = at > 0 ? days[at - 1] : null, next = at >= 0 && at < days.length - 1 ? days[at + 1] : null;
+  const arrow = d => `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"></path></svg>`;
+  const short = d => fmtDay(d, { weekday: "short", month: "short", day: "numeric" });
+  const step = (d, label, path) => d == null
+    ? `<span class="wp-step off" aria-hidden="true">${arrow(path)}</span>`
+    : `<a class="wp-step" href="${dayHref(d)}" aria-label="${label} day, ${escapeHtml(fmtDay(d))}" title="${escapeHtml(`${fmtDay(d)}: ${count(d)}`)}">${arrow(path)}</a>`;
+  const box = document.createElement("div");
+  box.className = "weekbox no-print";
+  box.innerHTML = `<div class="weekpick" role="group" aria-label="Day">${step(prev, "Previous", "M15 5l-7 7 7 7")}<select class="wp-sel" aria-label="Day">${
+    days.map(d => `<option value="${d}"${d === cur ? " selected" : ""}>${escapeHtml(short(d))}${d === DATA.slateDate ? " (now)" : ""}</option>`).join("")
+  }</select>${step(next, "Next", "M9 5l7 7-7 7")}</div>` +
+    `<div class="weeknav" role="navigation" aria-label="Days">` + days.map(d => {
+      const state = d === DATA.slateDate ? "now" : d < DATA.slateDate ? "past" : "next";
+      const sel = d === shown;
+      return `<a href="${dayHref(d)}" class="wk ${state}${sel ? " sel" : ""}"${sel ? ' aria-current="page"' : ""} title="${escapeHtml(`${fmtDay(d)}: ${count(d)}`)}">${escapeHtml(fmtDay(d, { month: "numeric", day: "numeric" }))}</a>`;
+    }).join("") + `</div>`;
+  // where it goes: the page's own slot, else before the row's spacer, else last
+  const slot = host.querySelector(":scope > .week-slot"), spacer = host.querySelector(":scope > .wgb-spacer");
+  if (slot) slot.replaceWith(box); else if (spacer) spacer.insertAdjacentElement("beforebegin", box); else host.appendChild(box);
+  const sel = box.querySelector(".wp-sel");
+  sel.addEventListener("change", () => { location.href = dayHref(sel.value); });
+  window.addEventListener("pageshow", () => { sel.value = cur; });
+  const strip = box.querySelector(".weeknav"), focus = strip.querySelector(".sel") || strip.querySelector(".now");
+  const fit = () => { if (focus && strip.clientWidth) strip.scrollLeft = focus.offsetLeft - strip.offsetLeft - (strip.clientWidth - focus.offsetWidth) / 2; };
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  window.addEventListener("resize", fit);
+}
+
 // The date strip in the top bar: a few finished days, the slate, and the week ahead.
 function initDateNav() {
+  const host = document.getElementById("pageControls");
+  if (host) { initDayPicker(host); return; }
   const nav = document.querySelector(".topbar .topnav");
   if (!nav || nav.querySelector(".weeknav")) return;
   const page = document.body.dataset.page;
