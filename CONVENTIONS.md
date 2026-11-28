@@ -60,3 +60,11 @@ convention changes. The rules follow the NFL and CFB dashboards'.
     untouched, as the rule above asks.
   - Check a frame change at 1280 and 390 wide, and print a matchup and Compare to PDF against
     `main`.
+
+## Browser tab titles (Nov 28, 2026)
+
+One pattern on every page (one-page-frame step 7): "Page · League · Nightly Hardwood Slate", in sentence
+case, with the league's own home page as "League matchups · Nightly Hardwood Slate". The titles set in
+script (the week or day in view, a matchup's teams) follow it too. The printable pages
+(`print.html` and the print title set in script) and the PDF report keep their own titles, so
+nothing printed changes.

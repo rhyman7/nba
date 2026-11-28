@@ -20,7 +20,7 @@ async function init() {
   const back = document.querySelector(".back-link");
   back.href = dayHref(g.date);
   back.textContent = g.date === DATA.slateDate ? "All matchups" : `${fmtDay(g.date, { month: "short", day: "numeric" })} games`;
-  document.title = `${g.away} ${g.neutral ? "vs" : "@"} ${g.home} · NBA Matchups`;
+  document.title = `${g.away} ${g.neutral ? "vs" : "@"} ${g.home} · NBA · Nightly Hardwood Slate`;
   // the page title names the game (the header under it has the full names and records)
   const nick = a => String((team(a) || {}).team || a).split(" ").pop();
   const pageTitle = document.getElementById("pageTitle");
