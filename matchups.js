@@ -15,7 +15,7 @@ async function init() {
   const mode = dayMode();
   const title = mode === "current" && VIEW_DATE === todayEt() ? "NBA matchups, tonight" : `NBA matchups, ${fmtDay(VIEW_DATE)}`;
   document.getElementById("weekTitle").textContent = title;
-  if (mode !== "current") document.title = `${fmtDay(VIEW_DATE, { month: "short", day: "numeric" })} · NBA Matchups`;
+  if (mode !== "current") document.title = `${fmtDay(VIEW_DATE, { month: "short", day: "numeric" })} · NBA matchups · Nightly Hardwood Slate`;
   if (!games.length) {
     gameList.innerHTML = `<div class="empty-note">No games on ${escapeHtml(fmtDay(VIEW_DATE))}. <a href="index.html">See the current slate</a>.</div>`;
     return;
