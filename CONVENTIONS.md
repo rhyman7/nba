@@ -30,3 +30,11 @@ convention changes. The rules follow the NFL and CFB dashboards'.
   (`.topnav > a`) and "All boards" are hidden: the bar's second row lists this league's pages and
   the College/NBA switch (`HOOPS` in rhyman7.github.io's `site-bar.js`). They stay in the markup as
   the fallback when the bar script does not load. A new page is added to both.
+
+- **Game Breakdown (Nov 28, 2026).** `insights.js` and `insights.css` build the beginner's breakdown at
+  the top of each matchup page (plain-English read, ratings line vs the market, Four Factors for this
+  matchup, luck check, opponent-adjusted form, schedule spot, season series, and the value board's
+  model and injuries read from `/bb-value-board/docs/feed/<league>.json`). The ratings page's Last 10,
+  Luck and Close columns and the board's "ratings" line use the same file. Both files are identical on
+  the NBA and college sites except the `LG` settings at the top of `insights.js`; change both sites
+  together. Every claim on the page about what matters cites a source on How to Read Matchups.

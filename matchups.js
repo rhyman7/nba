@@ -111,7 +111,7 @@ function gameRow(g) {
     ${rowTeam(g, "away")}
     <div class="gr-at">${g.neutral ? "vs" : "at"}</div>
     ${rowTeam(g, "home")}
-    <div class="gr-spread"><div class="gr-big">${escapeHtml(spread)}</div>${mv && mv.spread ? `<div class="gr-sub gr-move">opened ${escapeHtml(mv.spread)}</div>` : ""}</div>
+    <div class="gr-spread"><div class="gr-big">${escapeHtml(spread)}</div>${mv && mv.spread ? `<div class="gr-sub gr-move">opened ${escapeHtml(mv.spread)}</div>` : ""}${!started && typeof ratingsLine === "function" && team(g.away) && team(g.home) ? `<div class="gr-sub" title="What the season ratings alone make the spread. See the matchup page for why it differs from the market.">ratings ${escapeHtml(spreadLabel(g, +ratingsLine(g).homeMargin.toFixed(1)))}</div>` : ""}</div>
     <div class="gr-total"><div class="gr-big"><span class="ou-pre">O/U </span>${total}</div>${mv && mv.total != null ? `<div class="gr-sub gr-move">opened ${mv.total}</div>` : ""}</div>
     <div class="gr-implied">${status}</div>
     <div class="gr-where"><div>${escapeHtml(g.arena || "")}</div><div class="gr-sub">${escapeHtml(bits.join(". "))}</div></div>

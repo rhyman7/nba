@@ -4,16 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Team Ratings · NBA Matchups</title>
-<meta name="description" content="Every NBA team's adjusted offensive and defensive ratings, net rating, SRS, pace and Four Factors in one sortable table.">
+<meta name="description" content="Every NBA team's adjusted offensive and defensive ratings, net rating, SRS, pace, Four Factors, recent form and luck in one sortable table.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NBA Matchups">
 <meta property="og:title" content="Team Ratings · NBA Matchups">
-<meta property="og:description" content="Every NBA team's adjusted offensive and defensive ratings, net rating, SRS, pace and Four Factors in one sortable table.">
+<meta property="og:description" content="Every NBA team's adjusted offensive and defensive ratings, net rating, SRS, pace, Four Factors, recent form and luck in one sortable table.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <link rel="stylesheet" href="style.css?v=202611261430">
 <link rel="stylesheet" href="nba.css?v=202611261430">
+<link rel="stylesheet" href="insights.css?v=202611281900">
 </head>
 <body data-page="ratings">
 <script src="/site-bar.js" data-shell="2"></script>
@@ -36,6 +37,7 @@
     </div>
   </section>
   <div id="ratingsTable" class="ratings-wrap"><div class="empty-note">Loading...</div></div>
+  <p class="rt-note"><b>Last 10</b> is the average game rating over the last 10 games: the margin plus the opponent's SRS, with home court taken out. <b>Luck</b> is actual wins minus the wins a team's points scored and allowed predict (Pythagorean); a big plus means close games have gone its way and the record likely overstates the team. <b>Close</b> is the record in games decided by 5 points or fewer, or overtime. <b>Opp 3P%</b> is mostly out of a defense's control, so a very low number tends to rise. Click any column to sort.</p>
   <p class="edge-key">Click a column to sort. Adj. off and Adj. def are points scored and allowed per 100 possessions, adjusted for the opponents each team has faced and for home court (a ridge regression over every game, the same method as the football EPA ratings). Adj. net is the difference. Net is the raw version. SRS is the same idea in points per game: how many points better than an average team on a neutral floor. SoS is the strength of schedule in points. The last eight columns are the Four Factors on offense and defense.</p>
 </main>
 
@@ -45,6 +47,7 @@
 
 <script src="teamcolors.js?v=202611172030"></script>
 <script src="common.js?v=202611172030"></script>
-<script src="ratings.js?v=202611172030"></script>
+<script src="insights.js?v=202611281900"></script>
+<script src="ratings.js?v=202611281900"></script>
 </body>
 </html>
