@@ -13,9 +13,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <link rel="stylesheet" href="style.css?v=202611261430">
-<link rel="stylesheet" href="nba.css?v=202611261430">
+<link rel="stylesheet" href="nba.css?v=202611281800">
+<link rel="stylesheet" href="/site.css?v=20261128">
 </head>
-<body data-page="compare">
+<body data-page="compare" data-frame="1">
 <script src="/site-bar.js" data-shell="2"></script>
 <header class="topbar">
   <h1><a href="index.html" class="home-link">NBA Matchups</a></h1>
@@ -28,13 +29,22 @@
   <a href="/" class="league-link no-print">All boards</a>
 </header>
 
-<main id="app">
+<main id="app" class="wgb-page">
+  <div class="wgb-title no-print">
+    <div>
+      <div class="wgb-eyebrow">Basketball · NBA</div>
+      <h1 class="wgb-h1">Compare any two NBA teams</h1>
+      <p class="wgb-lede">Pick two teams to see their full stat cards side by side.</p>
+    </div>
+    <a class="wgb-how" href="how-to-read.html">New here? How to read this page</a>
+  </div>
   <section class="week-head">
     <div><h2 class="week-title">Compare Any Two Teams</h2></div>
-    <div class="week-filters compare-pick">
+    <div id="pageControls" class="week-filters compare-pick page-controls">
       <select id="team1Select" aria-label="First team"></select>
       <span class="vs-word">vs</span>
       <select id="team2Select" aria-label="Second team"></select>
+      <span class="wgb-spacer no-print"></span>
       <button id="printBothBtn" class="print-btn no-print" type="button">Print</button>
     </div>
   </section>
@@ -46,7 +56,7 @@
 </footer>
 
 <script src="teamcolors.js?v=202611172030"></script>
-<script src="common.js?v=202611172030"></script>
+<script src="common.js?v=202611281800"></script>
 <script src="compare.js?v=202611172030"></script>
 </body>
 </html>

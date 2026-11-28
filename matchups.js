@@ -13,7 +13,7 @@ async function init() {
   }
   const games = gamesOn(VIEW_DATE);
   const mode = dayMode();
-  const title = mode === "current" && VIEW_DATE === todayEt() ? "Tonight's Matchups" : fmtDay(VIEW_DATE);
+  const title = mode === "current" && VIEW_DATE === todayEt() ? "NBA matchups, tonight" : `NBA matchups, ${fmtDay(VIEW_DATE)}`;
   document.getElementById("weekTitle").textContent = title;
   if (mode !== "current") document.title = `${fmtDay(VIEW_DATE, { month: "short", day: "numeric" })} · NBA Matchups`;
   if (!games.length) {
@@ -24,7 +24,7 @@ async function init() {
   document.getElementById("weekSub").textContent =
     mode === "past" ? `${count}, final scores.`
     : mode === "upcoming" ? `${count} on the schedule. Lines show up as books post them.`
-    : `${count}. Team stats through ${fmtDay(DATA.throughDate, { month: "short", day: "numeric" })}. Pick a game for the full matchup.`;
+    : `${count}. Team stats through ${fmtDay(DATA.throughDate, { month: "short", day: "numeric" })}. Pick a game to see both teams' stats, rest and the betting line.`;
 
   const confSel = document.getElementById("confFilter");
   confSel.innerHTML = `<option value="">Conferences</option>` + ["East", "West"].map(c =>

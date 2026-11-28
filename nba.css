@@ -54,6 +54,7 @@
 
 /* how to read */
 .prose { max-width: 760px; }
+.prose > :first-child { margin-top: 0; }
 .prose h3 { margin: 26px 0 8px; font-size: 1.0625rem; }
 .prose p, .prose li { color: var(--text); line-height: 1.55; }
 .prose li { margin-bottom: 6px; }
@@ -71,3 +72,58 @@
    this league's pages. They stay as the fallback when the bar script does not load. */
 html.wgb-shell-on .topnav > a, html.wgb-shell-on .league-link { display: none; }
 html.wgb-shell-on .topnav { min-height: 0; }
+
+/* ---- The shared page frame (Nov 28, 2026; the rules are rhyman7.github.io's DESIGN.md, the styles
+   /site.css). Every page has <body data-frame>, <main class="wgb-page">, the title block and one
+   controls row, #pageControls.page-controls, holding the day picker and the page's own controls.
+   Everything here is for the screen: the page's top bar is hidden once the site bar is on the
+   page and still prints exactly as before, and Compare keeps its old heading for print. */
+main.wgb-page { font-size: inherit; line-height: inherit; }   /* this site's own text size and line height, on screen and on paper */
+@media screen {
+  html.wgb-shell-on body[data-frame] .topbar { display: none; }
+  .wgb-title .wgb-h1 { text-wrap: balance; }
+  .page-controls { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-top: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--hair); }
+  .page-controls .weeknav { display: none; }
+  .weekbox { flex: none; min-width: 0; }
+  .weekpick { display: inline-flex; align-items: stretch; height: 40px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .wp-step { display: grid; place-items: center; width: 44px; color: var(--text); text-decoration: none; }
+  .wp-step:hover { background: var(--panel-alt); }
+  .wp-step.off { color: var(--mute); opacity: 0.5; }
+  .wp-sel { height: 100%; padding: 0 8px 0 12px; background: var(--panel); color: var(--text); border: 0; border-left: 1px solid var(--border); border-right: 1px solid var(--border); border-radius: 0; font-size: 0.9375rem; font-weight: 700; cursor: pointer; }
+  .wp-step:focus-visible, .wp-sel:focus-visible { outline-offset: -2px; }
+  .page-controls > input[type="search"], .page-controls > select {
+    height: 40px; padding: 0 12px; background: var(--panel); color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px; font-size: 0.9375rem;
+  }
+  .page-controls > input[type="search"] { width: 180px; }
+  .page-controls > input::placeholder { color: var(--text-dim); }
+  .page-controls .wgb-spacer { flex: 1; }
+  .page-controls .print-btn { height: 40px; padding: 0 16px; font-size: 0.9375rem; font-weight: 600; }
+  .page-controls.matchup-bar { margin-bottom: 20px; }
+  .page-controls .back-link { font-size: 0.9375rem; color: var(--text); text-decoration: underline; }
+  [data-page="week"] .page-controls { border-bottom: 0; padding-bottom: 8px; }   /* the board's column heads carry the line */
+  .page-controls + .ratings-wrap, .wgb-title + .prose { margin-top: 24px; }
+  /* Compare: the old heading stays in the markup for print; on screen the title block has it */
+  [data-page="compare"] .week-head { display: block; margin: 0 0 24px; }
+  [data-page="compare"] .week-head > div:first-child { display: none; }
+}
+@media screen and (max-width: 760px) {
+  .page-controls { gap: 8px; margin-top: 16px; padding-bottom: 16px; }
+  .page-controls .weekpick { display: none; }
+  .page-controls .weekbox { order: -1; flex: 1 0 100%; }
+  .page-controls .weeknav { display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 12px; }
+  .page-controls .weeknav::-webkit-scrollbar { display: none; }
+  .page-controls .weeknav a { flex: none; display: flex; align-items: center; justify-content: center; min-width: 48px; height: 40px; padding: 0 6px; border-radius: 6px; font-size: 0.8125rem; font-weight: 600; color: var(--text); text-decoration: none; }
+  .page-controls .weeknav a.next { font-weight: 400; color: var(--text-dim); }
+  .page-controls .weeknav a.now { box-shadow: inset 0 0 0 1px var(--text-dim); }
+  .page-controls .weeknav a.sel { background: var(--accent); color: var(--bg); box-shadow: none; }
+  .page-controls > input[type="search"], .page-controls > select { flex: 1 1 120px; width: auto; min-width: 0; height: 44px; }
+  .page-controls .vs-word { display: none; }
+  .page-controls.compare-pick > select { flex: 1 0 100%; }
+  .page-controls .wgb-spacer { display: none; }
+  .page-controls .back-link { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; }
+  .page-controls .print-btn { height: 44px; }
+  [data-page="matchup"] .wgb-title .wgb-lede { display: none; }
+  [data-page="matchup"] .wgb-title .wgb-h1 { margin-bottom: 0; }
+  .page-controls.matchup-bar { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 0; }
+}

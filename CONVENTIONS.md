@@ -38,3 +38,25 @@ convention changes. The rules follow the NFL and CFB dashboards'.
   Luck and Close columns and the board's "ratings" line use the same file. Both files are identical on
   the NBA and college sites except the `LG` settings at the top of `insights.js`; change both sites
   together. Every claim on the page about what matters cites a source on How to Read Matchups.
+
+- **The shared page frame (Nov 28, 2026).** Step 3 of the one-page-frame plan (CFB/NFL Model project
+  doc `claude/plan-one-page-frame-2026-11-28.md`); the rules and styles are rhyman7.github.io's
+  `DESIGN.md` and `/site.css`. Read `DESIGN.md` before changing a page's layout. Every page has
+  `<body data-frame="1">`, a link to `/site.css` after `nba.css`, `<main id="app" class="wgb-page">`
+  and the title block (`wgb-title`: "Basketball · NBA", the page's `h1.wgb-h1`, one sentence, and
+  the link to How to Read Matchups). Titles are sentence case and name the page ("NBA matchups,
+  tonight", a matchup by its two teams).
+  - **No header row of its own on screen.** The page's `<header class="topbar">` stays in the
+    markup, hidden on screen once the site bar is on the page, and **still prints as before**.
+  - **One controls row**, `#pageControls.page-controls`, on every page but How to Read Matchups:
+    the day picker (built by `initDayPicker()` in `common.js`: a stepper on a computer, the date
+    strip on a phone), then the page's own controls. A `week-slot` span says where the day picker
+    goes; otherwise it goes before the row's `wgb-spacer`.
+  - **Print must not change.** The printed matchup and Compare's Print were compared page by page
+    with `main` and are identical. The matchup page's title block is `no-print`. Compare keeps its
+    old `week-head` heading and pickers in the markup for print (the heading is hidden on screen),
+    so its controls row is the old `week-filters` div and does not use `wgb-controls`.
+  - The frame's rules are the last block of `nba.css`, all inside `@media screen`. `style.css` is
+    untouched, as the rule above asks.
+  - Check a frame change at 1280 and 390 wide, and print a matchup and Compare to PDF against
+    `main`.
