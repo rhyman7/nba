@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How to Read Matchups · NBA Matchups</title>
-<meta name="description" content="What every number on the NBA matchup pages means and how to use it.">
+<meta name="description" content="A beginner's guide to NBA matchups and betting lines: what decides games, what is mostly noise, and what every number on the site means.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <link rel="stylesheet" href="style.css?v=202611261430">
 <link rel="stylesheet" href="nba.css?v=202611261430">
+<link rel="stylesheet" href="insights.css?v=202611281900">
 </head>
 <body data-page="read">
 <script src="/site-bar.js" data-shell="2"></script>
@@ -25,38 +26,130 @@
 </header>
 
 <main id="app" class="prose">
-  <section class="week-head"><div><h2 class="week-title">How to Read Matchups</h2></div></section>
+  <section class="week-head"><div><h2 class="week-title">How to Read Matchups</h2><p class="week-sub">A beginner's guide to comparing NBA teams and reading a betting line, built from the research behind this site.</p></div></section>
 
-  <p>Basketball is scored by possessions, so the pages measure teams per 100 possessions as well as per game. A fast team scores more per game without being better; per 100 possessions takes pace out.</p>
+  <nav class="toc">
+    <a href="#start">The 60-second version</a> · <a href="#basics">Betting basics</a> · <a href="#matters">What decides games</a> · <a href="#noise">What is mostly noise</a> · <a href="#page">Reading each page</a> · <a href="#glossary">Glossary</a> · <a href="#sources">Sources</a>
+  </nav>
 
-  <h3>The board</h3>
+  <h3 id="start">The 60-second version</h3>
+  <ol>
+    <li><b>Start with team strength, measured per possession.</b> The adjusted net rating (points per 100 possessions better than an average team, adjusted for opponents) is the best single number for how good a team is. Raw points per game mostly measure pace.</li>
+    <li><b>Check who is playing.</b> Injuries and rest move lines more than anything else.</li>
+    <li><b>Look at the spot.</b> Home court, rest and travel are real but small, and the market already prices most of them.</li>
+    <li><b>Find the style matchup.</b> The Four Factors show where a game is won: shooting, turnovers, offensive rebounds and free throws.</li>
+    <li><b>Discount luck.</b> Close-game records and opponents' three-point shooting swing a lot by chance and tend to even out.</li>
+    <li><b>Respect the market.</b> The closing line is the best public forecast there is. If your read disagrees by a lot, the first question is "what does the market know that I don't?"</li>
+  </ol>
+  
+
+  <h3 id="basics">Betting basics</h3>
   <ul>
-    <li><b>Spread and total</b> are ESPN's current line, loaded in your browser. "Opened" shows the first line the site saw that day when it has moved half a point or more.</li>
-    <li><b>Implied score</b> splits the total by the spread: the favorite gets half the total plus half the spread.</li>
-    <li><b>B2B</b> marks a team on the second night of a back-to-back. <b>3d rest</b> marks a team with three or more days off.</li>
-    <li><b>Net</b> under each team is its adjusted net rating: points per 100 possessions better than its opponents, adjusted for schedule and home court.</li>
+    <li><b>Spread.</b> "BOS −5.5" means Boston must win by 6 or more for a bet on Boston to win; a bet on the other side wins if they lose or win by 5 or fewer. The spread is the market's guess at the final margin.</li>
+    <li><b>Total (over/under).</b> The market's guess at combined points. Pace (how many possessions) and efficiency (points per possession) drive it.</li>
+    <li><b>Moneyline.</b> A bet on who wins outright. −200 means risk $200 to win $100 (a 67% implied chance); +170 means risk $100 to win $170 (37%).</li>
+    <li><b>The vig.</b> A standard bet is −110: risk $110 to win $100. To break even you must win <b>52.4%</b> of those bets, not 50%. That small tax is why most bettors lose over time.</li>
+    <li><b>Implied score.</b> Spread and total together give each team's expected points: the favorite gets half the total plus half the spread.</li>
+    <li><b>Win chance from a spread.</b> Final NBA margins land within about 13 points of the closing spread two times in three (measured on this site's backtests), which turns any spread into a win probability. The matchup page shows it.</li>
+    <li><b>Line movement.</b> Lines move on news (injuries, rest), on money from respected bettors, and when books copy each other. A move of a point or more on a spread, or three or more on a total, usually means news or sharp money. "Reverse line movement" (the line moving against the side most bets are on) is often cited as a sharp signal, but no source we found shows it wins on its own.</li>
+    <li><b>Closing line value (CLV).</b> If you bet BOS −4 and the game closes at −6, you beat the closing line by 2 points. Over many bets, beating the close is the most reliable sign of real skill, because the close is the sharpest number. Results over a few dozen bets are mostly luck.</li>
+    <li><b>Shop for the best number.</b> Different books post different lines. Half a point or 10 cents of price is a real edge over a season. This site's test of US books against a sharp book's price is on the value board.</li>
+    <li><b>Bankroll.</b> Common advice is to risk 1 to 2% of your bankroll on a single bet, rarely more than 3%, and keep parlays short.</li>
   </ul>
 
-  <h3>The game header</h3>
-  <p>The line, total and implied score, then the rest spot (days off for each team and games in the last seven days) and altitude for games in Denver and Utah. Tired legs and thin air both show up late in games.</p>
-
-  <h3>Head to Head</h3>
-  <p>Each offense against the other defense, stat by stat, with league ranks. The longer bar has the better rank. A bar turns team color only when that side is at least one league standard deviation better, so a colored bar is a real gap, not a few rank spots.</p>
+  <h3 id="matters">What decides basketball games</h3>
+  <p>Roughly in order of how much they move the result:</p>
   <ul>
-    <li><b>Adj. rating / 100</b>: points scored (offense) or allowed (defense) per 100 possessions, adjusted for opponents and home court. The best single number for team strength.</li>
-    <li><b>The Four Factors</b> explain why a team scores. <b>eFG%</b> is shooting, counting a three as 1.5 makes. <b>Turnover %</b> is turnovers per 100 possessions. <b>Offensive rebound %</b> is the share of its own misses a team gets back, faced with the defense's <b>defensive rebound %</b>. <b>FT rate</b> is free throw attempts per 100 shots.</li>
-    <li><b>Shooting</b>: how many shots are threes (3PA rate), how many go in, and paint points. A defense that gives up threes against a team that lives on them is a matchup to watch.</li>
+    <li><b>Team strength per possession.</b> Basketball is scored by possessions, so the sites measure points per 100 possessions. A fast team scores more per game without being better; per 100 possessions takes pace out. Adjusting for opponents matters even more, because schedules differ.</li>
+    <li><b>Injuries and rest days are the biggest single movers.</b> A star sitting can swing a line 4 to 8 points. Official NBA injury reports update through the afternoon; the value board reads them every 30 minutes before tip-off. Questionable tags and late scratches are where lines are softest, because confirmed long-term injuries are already priced in.</li>
+    <li><b>Home court.</b> Worth about 1.5 to 2.5 points in today's NBA (it was closer to 3 to 4 points a generation ago; this season's league number is on the Ratings page). Home teams win far more often but cover the spread only about half the time, because the line already includes it.</li>
+    <li><b>Rest and schedule.</b> The second night of a back-to-back, especially on the road against a rested team, is worth roughly 1 to 3 points, and books move the line for it. ESPN found teams in tough schedule spots lost about 63% of the time over ten seasons, but books know it. Long road trips and thin air at Denver and Utah show up most late in games.</li>
+    <li><b>Pace, for totals.</b> The number of possessions is the biggest driver of the total. Two fast teams mean more possessions; when a fast team meets a slow one, the game usually lands in between.</li>
+    <li><b>The Four Factors.</b> Dean Oliver found nearly every possession is decided by shooting (eFG%, about 40% of the weight), turnovers (25%), offensive rebounding (20%) and free throws (15%). A turnover-prone offense against a defense that forces turnovers, or a poor rebounding team against a great offensive rebounding team, is where style matchups show up.</li>
+    <li><b>Three-point volume.</b> Teams that shoot many threes have a wider range of outcomes. That helps underdogs and makes single games noisier.</li>
   </ul>
 
-  <h3>Team cards</h3>
+  <h3 id="noise">What is mostly noise</h3>
   <ul>
-    <li><b>SRS</b> (Simple Rating System) is points better than an average team on a neutral floor. <b>OSRS</b> and <b>DSRS</b> split it into offense and defense. <b>SoS</b> is how strong the schedule has been, in points.</li>
-    <li><b>Players</b> are the top ten by minutes, per game. <b>PRA</b> is points plus rebounds plus assists. <b>Last 5 pts</b> shows recent form. "Out last game" marks a player listed out (not a coach's decision) in the team's last game. Click a name for the last 15 games.</li>
-    <li><b>Defense vs guards, forwards and centers</b> is what opponents at each position have scored per game against this team (ESPN's position labels), ranked 1 for the fewest points allowed.</li>
+    <li><b>Close-game records.</b> Teams that win more close games than their scoring margin predicts usually stop. In one study, NBA teams with 8 or more wins and a 60%+ record in games decided by 3 points or fewer went under the next season's win total 66% of the time. The matchup page's Luck check shows this.</li>
+    <li><b>Opponents' three-point percentage.</b> KenPom found that even the best three-point defenses hold opponents only about 3 percentage points below average, far less than the gap on two-pointers. A defense whose opponents are shooting unusually poorly from three is usually getting lucky.</li>
+    <li><b>Against-the-spread streaks and trends.</b> "4-1 against the spread in the last five" says almost nothing; the line adjusts to how teams have played.</li>
+    <li><b>Recent form, unless something changed.</b> A hot or cold week is mostly noise. It matters when a player returns, leaves or the rotation changes. The page shows opponent-adjusted form so you can see it, but season ratings usually predict better.</li>
+    <li><b>Early-season numbers.</b> With fewer than about 10 games everything moves a lot. Ratings lean toward average until there's enough data.</li>
+    <li><b>Situational "angles".</b> This site has tested travel distance, time zones, altitude, 3-games-in-4-nights, opening lines, prop prices, first-half lines and many model formulas against the closing line. None of them beat it alone; the details are in the running list of what is in and out of the model.</li>
   </ul>
 
-  <h3>Limits</h3>
-  <p>Early in the season every number moves a lot; the adjusted ratings lean toward average until there are enough games. Injury reports are not on the site yet, so check who is out before tip-off.</p>
+  <h3 id="page">Reading each page</h3>
+  <h4>The board (Tonight's Matchups)</h4>
+  <ul>
+    <li><b>Spread and total</b> are ESPN's current line, loaded in your browser. "Opened" shows the first line the site saw that day when it has moved half a point or more. <b>Ratings</b> under the spread is what the season ratings alone make the line.</li>
+    <li><b>Implied score</b> splits the total by the spread. <b>B2B</b> marks the second night of a back-to-back; <b>rest</b> tags mark extra days off.</li>
+  </ul>
+  <h4>Game breakdown (top of every matchup page)</h4>
+  <ul>
+    <li><b>The game in plain English</b> lists what stands out: who the ratings favor and by how much, where the market disagrees, the expected pace, the biggest Four Factors edge for each offense, rest, luck flags, recent form and early-season warnings.</li>
+    <li><b>Ratings line vs the market</b> plays each offense against the other defense at the expected pace, adds home court, and compares the result with the market's implied score. Win chances come from the spread.</li>
+    <li><b>Where the game is decided</b> shows each Four Factor for this exact matchup: what the offense does, what the defense allows, and what to expect when they meet (offense + defense − league average). Underlined numbers are a big edge (a full league standard deviation).</li>
+    <li><b>Luck check</b>: actual record vs the record points scored and allowed predict (Pythagorean, exponent 14), close-game record, and three-point luck on both ends.</li>
+    <li><b>Recent form</b>: each game's margin adjusted for the opponent's strength and the site, for the season, the last 10 and the last 5, with a bar for each of the last 10 games.</li>
+    <li><b>Schedule spot</b>: rest, games in the last 4 and 7 days, road trip or home stand length, the last result and the next game (a "big game next" flag marks a lookahead spot).</li>
+    <li><b>Season series</b> lists earlier meetings this season.</li>
+    <li><b>Model and injuries</b> (when the value board's feed loads) shows this site's betting model, its win chance and who is out. The value board's injury list (shown on each matchup page when it loads) comes from ESPN and the official NBA report.</li>
+  </ul>
+  <h4>Head to Head and team cards</h4>
+  <ul>
+    <li><b>Head to Head</b> shows each offense against the other defense, stat by stat, with league ranks (out of 30). A bar turns team color only when that side is at least one league standard deviation better.</li>
+    <li><b>SRS</b> (Simple Rating System) is points better than an average team on a neutral floor; <b>OSRS</b> and <b>DSRS</b> split it. <b>SoS</b> is schedule strength in points.</li>
+    <li><b>Players</b>: top players by minutes, per game. <b>PRA</b> is points plus rebounds plus assists. Click a name for the game log. <b>Defense vs guards, forwards and centers</b> shows what each position scores against this team, useful for player props.</li>
+  </ul>
+  <h4>Team Ratings and Compare</h4>
+  <ul>
+    <li><b>Team Ratings</b> sorts every team by any column, including <b>Last 10</b> (recent opponent-adjusted form), <b>Luck</b> (wins above what the scoring margin predicts) and <b>Close</b> (close-game record).</li>
+    <li><b>Compare Any Two Teams</b> puts any two teams side by side, as if on a neutral floor.</li>
+  </ul>
+
+  <h3 id="glossary">Glossary</h3>
+  <dl class="glossary">
+    <dt>Possession</dt><dd>One trip down the floor that ends in a made shot, a defensive rebound, a turnover or free throws. Both teams get about the same number in a game.</dd>
+    <dt>Pace</dt><dd>Possessions per 48 minutes.</dd>
+    <dt>Offensive / defensive rating</dt><dd>Points scored or allowed per 100 possessions. "Adj." versions are adjusted for opponents and home court.</dd>
+    <dt>Net rating</dt><dd>Offensive rating minus defensive rating.</dd>
+    <dt>eFG%</dt><dd>Effective field goal percentage: shooting percentage counting a three as 1.5 makes.</dd>
+    <dt>TOV%</dt><dd>Turnovers per 100 possessions.</dd>
+    <dt>ORB% / DRB%</dt><dd>Share of available offensive or defensive rebounds a team grabs.</dd>
+    <dt>FT rate</dt><dd>Free throw attempts per 100 field goal attempts.</dd>
+    <dt>3PA rate</dt><dd>Share of shots that are threes.</dd>
+    <dt>SRS</dt><dd>Simple Rating System: average margin adjusted for schedule, in points per game.</dd>
+    <dt>Pythagorean record</dt><dd>The record a team's points scored and allowed predict. Usually a better guide to future results than the record itself.</dd>
+    <dt>ATS</dt><dd>Against the spread: a team's record when the spread is counted.</dd>
+    <dt>CLV</dt><dd>Closing line value: how much better your number was than the final line.</dd>
+    <dt>Vig (juice)</dt><dd>The book's cut, built into prices like −110.</dd>
+    <dt>Sharp / square</dt><dd>Professional or winning bettors / the betting public.</dd>
+    <dt>Steam</dt><dd>A fast line move across many books, usually from sharp money.</dd>
+    <dt>Key numbers</dt><dd>Margins that come up most often. Basketball has weak key numbers compared with football, so half a point matters less, but small margins like 3, 5 and 7 are still common in college.</dd>
+  </dl>
+
+  <h3>What the site does not have yet</h3>
+  <ul>
+    <li><b>Referee assignments.</b> Crews that call more fouls produce more free throws and slightly higher totals. Assignments come out the morning of NBA games; the site doesn't read them yet.</li>
+    <li><b>Public betting percentages.</b> No free, reliable source. The value board flags US books' prices that beat a sharp book's price, which captures some of the same signal.</li>
+    <li><b>Lineup-level and player tracking data</b> (on/off splits by lineup, shot quality). The value board's player impact ratings are the closest substitute.</li>
+  </ul>
+
+  <h3 id="sources">Sources</h3>
+  <ul class="sources">
+    <li><a href="https://www.basketball-reference.com/about/factors.html" rel="noopener">Basketball-Reference: the Four Factors</a> and <a href="https://kenpom.com/blog/four-factors/" rel="noopener">KenPom on the Four Factors</a></li>
+    <li><a href="https://kenpom.com/blog/one-last-post-on-3p-defense/" rel="noopener">KenPom: three-point defense</a> and <a href="https://kenpom.com/blog/how-to-measure-home-court-advantage/" rel="noopener">measuring home court</a></li>
+    <li><a href="https://vsin.com/college-basketball/determining-college-basketballs-true-home-court-advantage/" rel="noopener">VSiN: college basketball's true home court advantage</a>; <a href="https://www.three-man-weave.com/3mw/handicapping-home-court-advantage" rel="noopener">Three Man Weave: handicapping home court</a></li>
+    <li><a href="https://marcstein.substack.com/p/what-has-happened-to-homecourt-advantage" rel="noopener">Marc Stein: what happened to NBA home court advantage</a></li>
+    <li><a href="https://global.espn.com/nba/story/_/id/23094298/how-fatigue-shaped-nba-season-means-playoffs" rel="noopener">ESPN: how fatigue shaped the NBA season</a></li>
+    <li><a href="https://www.actionnetwork.com/nba/beware-of-these-five-lucky-nba-teams-win-totals" rel="noopener">Action Network: lucky teams and win totals</a>; <a href="https://themathchecksout.substack.com/p/is-clutch-performance-predictable" rel="noopener">Is clutch performance predictable?</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Pythagorean_expectation" rel="noopener">Pythagorean expectation</a>; <a href="https://adamcwisports.blogspot.com/p/every-possession-counts.html" rel="noopener">T-Rank (Bart Torvik) FAQ</a></li>
+    <li><a href="https://www.actionnetwork.com/ncaab/how-to-bet-on-college-basketball" rel="noopener">Action Network: how to bet college basketball</a>; <a href="https://www.covers.com/ncaab/what-are-kenpom-ratings" rel="noopener">Covers: KenPom ratings</a></li>
+    <li><a href="https://www.covers.com/guides/what-line-moves-can-tell-us" rel="noopener">Covers: what line moves can tell us</a>; <a href="https://www.actionnetwork.com/education/reverse-line-movement" rel="noopener">Action Network: reverse line movement</a></li>
+    <li><a href="https://www.covers.com/nba/handicapping-strategies" rel="noopener">Covers: NBA handicapping strategies</a>; <a href="https://www.bettingpros.com/nba/referee-report/" rel="noopener">BettingPros: NBA referee report</a></li>
+    <li>This site's own tests: the value board's model record and the running list of factors tested.</li>
+  </ul>
 </main>
 
 <footer class="no-print">

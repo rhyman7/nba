@@ -1,0 +1,82 @@
+/* Game Breakdown (insights.js). Same file on the NBA and college sites. */
+.bk-intro { margin: -4px 0 12px; font-size: 0.875rem; color: var(--text-dim); }
+.bk-intro a { color: var(--text); }
+.bk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.bk-grid:first-of-type { margin-top: 0; }
+.bk-panel {
+  min-width: 0;
+  padding: 16px 20px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.bk-wide { margin-top: 16px; }
+.bk-panel h4 { margin: 0 0 8px; font-size: 1.0625rem; font-weight: 600; }
+.bk-panel h5 { margin: 0 0 6px; font-size: 0.9375rem; font-weight: 600; }
+.bk-lead { margin: 0 0 12px; max-width: 90ch; font-size: 0.8125rem; color: var(--text-dim); line-height: 1.5; }
+.bk-quick ul { margin: 0; padding-left: 18px; }
+.bk-quick li { margin: 0 0 8px; font-size: 0.9rem; line-height: 1.45; }
+.bk-quick li b { color: var(--text); }
+.bk-table { width: 100%; font-size: 0.875rem; }
+.bk-table th, .bk-table td { padding: 6px 6px; }
+.bk-table td.lbl { color: var(--text-dim); }
+.bk-table td.pos { color: var(--good); }
+.bk-table td.neg { color: var(--neg); }
+.bk-note { font-size: 0.78rem; color: var(--text-dim); }
+.bk-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.bk-sub { min-width: 0; overflow-x: auto; }
+.bk-factors { min-width: 400px; }
+.bk-factors th, .bk-factors td { padding: 6px 4px; white-space: nowrap; }
+.bk-factors .th-note { margin-left: 2px; }
+.bk-w { display: inline-block; margin-left: 4px; padding: 0 4px; border-radius: 3px; background: var(--panel-alt); font-size: 0.7rem; color: var(--text-dim); }
+.bk-strong b { text-decoration: underline; text-underline-offset: 3px; }
+.bk-sumrow td { border-top: 1px solid var(--border); }
+.bk-flag {
+  display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 4px;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em; vertical-align: 1px;
+  background: var(--panel-alt); color: var(--text-dim);
+}
+.bk-flag.neg { background: var(--neg-bg); color: #fca5a5; }
+.bk-flag.pos { background: var(--good-bg); color: #86efac; }
+.bk-spot { margin: 0; padding: 0; list-style: none; }
+.bk-spot li { margin: 0 0 10px; font-size: 0.875rem; line-height: 1.6; color: var(--text-dim); }
+.bk-spot .pace-team { margin-right: 6px; vertical-align: middle; }
+.bk-none { margin: 0 0 6px; font-size: 0.875rem; color: var(--text-dim); }
+.bk-spark { width: 160px; height: 40px; display: block; }
+.bk-axis { stroke: var(--border); stroke-width: 1; }
+.bk-up { fill: var(--good); }
+.bk-dn { fill: var(--neg); }
+.bk-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 4px 0 10px; }
+.bk-chips > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bk-chips .lbl { font-size: 0.78rem; color: var(--text-dim); }
+.bk-chips b { font-size: 1.1875rem; font-stretch: 68%; font-weight: 700; }
+.bk-chips b.bk-small { font-size: 0.875rem; font-stretch: 100%; font-weight: 500; }
+.even { color: var(--text-dim); }
+
+/* How to Read Matchups */
+.toc { margin: 0 0 8px; font-size: 0.875rem; color: var(--text-dim); line-height: 1.8; }
+.toc a { color: var(--text); }
+.prose h4 { margin: 18px 0 6px; font-size: 0.9375rem; font-weight: 600; }
+.prose ol, .prose ul { padding-left: 20px; }
+.prose li { margin-bottom: 6px; line-height: 1.5; }
+.glossary { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 0.875rem; }
+.glossary dt { font-weight: 700; }
+.glossary dd { margin: 0; color: var(--text-dim); }
+.sources { font-size: 0.8125rem; }
+.sources a { color: var(--text); }
+@media (max-width: 520px) { .glossary { grid-template-columns: minmax(0, 1fr); } .glossary dd { margin-bottom: 6px; } }
+
+/* Ratings page extras */
+.rt-note { max-width: 90ch; margin: 10px 0 0; font-size: 0.78rem; color: var(--text-dim); }
+
+@media (max-width: 900px) {
+  .bk-grid, .bk-two { grid-template-columns: minmax(0, 1fr); }
+  .bk-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .bk-panel { padding: 14px 14px 10px; }
+}
+@media print {
+  .m-breakdown { display: none; }
+}
+.bk-factors .bk-sumrow td { white-space: normal; }
