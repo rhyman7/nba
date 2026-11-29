@@ -68,3 +68,15 @@ case, with the league's own home page as "League matchups · Nightly Hardwood Sl
 script (the week or day in view, a matchup's teams) follow it too. The printable pages
 (`print.html` and the print title set in script) and the PDF report keep their own titles, so
 nothing printed changes.
+
+## The sweep, round 2 (Nov 28, 2026)
+
+Ryan's choices (step 7 of the one-page-frame plan). The rules are the last block of `nba.css` and
+are **screen only: the printed pages were compared and are unchanged**.
+
+- **No label or note under 13px**: the block lists the classes with `!important`; add a new small
+  label class there. Numbers in dense tables keep their size.
+- **On a phone, buttons are 44px tall.** Player and team names inside tables are not changed.
+- **On a computer the controls row under the title stays in view** while the page scrolls, except
+  on Compare.
+- **Back to top** comes from the shared `site-bar.js` (rhyman7/rhyman7.github.io).
