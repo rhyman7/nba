@@ -127,3 +127,23 @@ main.wgb-page { font-size: inherit; line-height: inherit; }   /* this site's own
   [data-page="matchup"] .wgb-title .wgb-h1 { margin-bottom: 0; }
   .page-controls.matchup-bar { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 0; }
 }
+
+/* ---- The sweep, round 2 (step 7 of the one-page-frame plan, Nov 28, 2026; Ryan's choices 1B, 2B
+   and filters that stay in view). Screen only: nothing printed changes.
+   1B. Labels and notes are never under 13px (the line under each game, rest tags, key lines,
+       notes, column heads, chart labels). Numbers in the dense tables keep their size.
+   2B. On a phone, buttons are 44px tall. Player and team names inside tables stay as they are.
+   3.  On a computer the controls row under the title stays in view while the page scrolls
+       (not on Compare, whose row is tall). ---- */
+@media screen {
+  .gr-sub, .gr-at, .day-count, .board-cols span, .rest-tag,
+  .edge-key, .rt-note, .rt-note b, .th-note, .no-print > p, .no-print > p a,
+  .tape-group, .tape .num, .tape > span, .pt-pos, td .inj, .badge .label,
+  .lbl, .avg, .gauge-label, .gauge-rank, main th { font-size: 13px !important; }
+}
+@media screen and (min-width: 761px) {
+  .page-controls:not(.compare-pick) { position: sticky; top: 0; z-index: 20; background: var(--bg); padding-top: 8px; margin-top: 16px; }
+}
+@media screen and (max-width: 760px) {
+  .print-btn { min-height: 44px; }
+}
