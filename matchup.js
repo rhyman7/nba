@@ -28,13 +28,15 @@ async function init() {
   const parts = renderMatchupParts(g);
   gameHeader.innerHTML = parts.head;
   drawBreakdown(g);
-  fillBoard(g);
+  const board = fillBoard(g);
   document.getElementById("edges").innerHTML = parts.edges;
   document.getElementById("teamCards").innerHTML = parts.cards;
+  if (typeof EDGE !== "undefined" && EDGE) initEdgeGame(g, board);   // the +EDGE look (edge.js)
 
   startLive(g.date, () => {
     refreshHero(g);
     drawBreakdown(g);
+    if (typeof EDGE !== "undefined" && EDGE) egRefresh(g);
     const L = liveFor(g), el = document.getElementById("heroLive");
     if (!el || !L || (L.state !== "in" && L.state !== "post")) return;
     el.hidden = false;
