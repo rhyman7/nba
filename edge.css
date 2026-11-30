@@ -100,6 +100,9 @@
   .eg-pl .r { display: grid; grid-template-columns: minmax(0, 1fr) 46px; gap: 6px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--wgb-border); }
   .eg-pl .r:first-child { border-top: 0; }
   .eg-pl .who b { font-size: 14px; }
+  .eg-pl .eg-pl-link { font-size: 14px; font-weight: 700; color: var(--wgb-text); text-decoration: none; border-bottom: 1px solid var(--wgb-border); display: inline-block; padding: 6px 0; }
+  .eg-pl .eg-pl-link:hover, .eg-pl .eg-pl-link:focus-visible { color: var(--wgb-good, #81f393); border-bottom-color: currentColor; }
+  .eg-pl .eg-pl-link span { color: var(--wgb-dim); }
   .eg-pl .min { text-align: right; font-family: var(--wgb-narrow); font-size: 15px; font-weight: 700; }
   .eg-pl .min small { display: block; font-family: var(--wgb-font, inherit); font-size: 11px; font-weight: 500; color: var(--wgb-dim); }
   .eg-pl .st { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
