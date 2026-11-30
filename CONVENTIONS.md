@@ -81,6 +81,25 @@ are **screen only: the printed pages were compared and are unchanged**.
   on Compare.
 - **Back to top** comes from the shared `site-bar.js` (rhyman7/rhyman7.github.io).
 
+## The +EDGE look: Team Ratings, Compare and How to read (Nov 30, 2026)
+
+Ryan approved the mockup of the last pages ("The 17 pages left, in the new look"; copy at
+`redesign/rest/mockup.html` in the project files). `ratings.html`, `compare.html` and
+`how-to-read.html` load the bar script with `data-look="edge"`, `edge.css` (the navy tokens) and
+`pages-edge.css` and `pages-edge.js`, which are the same file on the NBA and college sites. Screen
+only: everything the script adds has the class `pe-x`, hidden in print, and print was compared page
+by page with `main` and is identical.
+
+- **Team Ratings:** "Every team on one line" (adjusted net rating, from the table's own rows, so it
+  follows the conference filter; chips when there are 40 teams or fewer, dots otherwise), a column
+  switch (Ratings, Four Factors, Shooting and luck; the team, conference, W-L and Adj. net always
+  show) and a bar in the Adj. net cell. The column groups are matched by header text in `GROUPS`:
+  a column added or renamed in `ratings.js` needs its name there too.
+- **Compare:** a "Who has the edge" bar counting the Edge column of both head-to-head panels.
+- **How to read:** the page's own lists drawn as cards (the 60-second version numbered, "What is
+  mostly noise" tagged), the contents as chips, the glossary as a table, and a Four Factors weight
+  bar under "What decides games".
+
 ## The +EDGE look: tonight's games and the matchup page (Nov 30, 2026)
 
 Ryan approved the basketball mockup ("Basketball, in the +EDGE look"; copy at
