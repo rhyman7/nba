@@ -80,3 +80,27 @@ are **screen only: the printed pages were compared and are unchanged**.
 - **On a computer the controls row under the title stays in view** while the page scrolls, except
   on Compare.
 - **Back to top** comes from the shared `site-bar.js` (rhyman7/rhyman7.github.io).
+
+## The +EDGE look: tonight's games and the matchup page (Nov 30, 2026)
+
+Ryan approved the basketball mockup ("Basketball, in the +EDGE look"; copy at
+`redesign/basketball/mockup.html` in the project files). `index.html` and `matchup.html` load the
+bar script with `data-look="edge"`, plus `edge.css` and `edge.js`. Both files are the same on the
+NBA and college sites except the `EG_LG` block at the top of `edge.js`; change both sites together.
+**Everything is screen only, and print is unchanged** (the printed board and a printed matchup were
+compared page by page with `main` and are identical).
+
+- **Tonight's games** (`matchups.js` `renderDay`) draw one card per game (`egDayCards`), grouped by
+  tip-off as before: time, both teams with their side of the spread (the score once it starts), rest
+  tags, then the value board's win chance as a bar, its model line, the total and where it opened,
+  and who is out, then arena and TV. The old rows are drawn beside the cards in `.eg-print-only`,
+  hidden on screen and printed as before. The board's numbers appear once its feed loads.
+- **The matchup page** (`initEdgeGame`) adds, after the game header: jump chips, the win chance, and
+  cards for the plain-English read (the breakdown's own list), Four Factors as bars against the
+  league (`factorRows`), the last 10 final margins, the players' projections against their season
+  averages (NBA only; the college feed has none), the line three ways (ratings, market, model),
+  what moves the model (the feed's `build.margin`) and schedule and injuries. The breakdown's
+  tables, Head to head and the team cards stay in the page for print and fold on screen under
+  "More on this game" (`.eg-shut`).
+- The win chance and model line are the value board's (`win_prob`, `projection`), always labelled
+  as the model's, next to the note that it has not beaten the closing line.

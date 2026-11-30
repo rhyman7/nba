@@ -34,6 +34,8 @@ async function init() {
   [confSel, document.getElementById("teamSearch")].forEach(el => el.addEventListener("input", rerender));
   rerender();
   startLive(VIEW_DATE, rerender);
+  // the +EDGE cards show the value board's win chance and model line once its feed loads
+  if (typeof EDGE !== "undefined" && EDGE) loadBoard().then(b => { if (b) rerender(); });
 }
 
 function todayEt() {
@@ -64,13 +66,15 @@ function renderDay(allGames) {
     if (!grp || grp.live || grp.key !== key) groups.push(grp = { key, label: key, games: [] });
     grp.games.push(g);
   });
-  gameList.innerHTML = `
+  const rows = `
     <div class="board-cols" aria-hidden="true"><span>Away</span><span></span><span>Home</span><span>Spread</span><span>Total</span><span>Implied score</span><span>Where</span></div>`
     + groups.map(grp => `
     <section class="day-group">
       <h2 class="day-label">${grp.live ? '<span class="live-dot"></span>' : ""}${escapeHtml(grp.label)}${grp.games.length > 1 ? ` <span class="day-count">${grp.games.length} games</span>` : ""}</h2>
       ${grp.games.map(gameRow).join("")}
     </section>`).join("");
+  // the +EDGE look (edge.js): cards on screen, the rows above for print
+  gameList.innerHTML = typeof EDGE !== "undefined" && EDGE ? egDayCards(groups) + `<div class="eg-print-only">${rows}</div>` : rows;
 }
 
 function rowTeam(g, sideKey) {
