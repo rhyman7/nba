@@ -123,3 +123,9 @@ compared page by page with `main` and are identical).
   "More on this game" (`.eg-shut`).
 - The win chance and model line are the value board's (`win_prob`, `projection`), always labelled
   as the model's, next to the note that it has not beaten the closing line.
+
+**Player links (Nov 30, 2026).** On the matchup page, each name under "Players tonight" links to that
+player's page in Matchup grades (`/bb-value-board/docs/nba/matchups.html#player-<id>`) when tonight's
+grades feed (`matchups.json`) has him: regulars projected for 18+ minutes. Others stay plain text.
+Set in the `EG_LG` block (`grades`, `gradePage`); college has neither, so its copy of `edge.js` needs
+the same code with those two left out (not yet copied to rhyman7/cbb).

@@ -11,6 +11,9 @@ const EG_LG = {
   name: t => t.team,                                   // "Cleveland Cavaliers"
   sub: t => `${fmtRecord(t)} · net ${sgn(t.adjNet)} adj. · ${t.record.last10} last 10`,
   players: true,                                       // the feed has player projections
+  // tonight's Matchup grades: player names link to their page there when they have one
+  grades: "/bb-value-board/docs/nba/matchups.json",
+  gradePage: id => `/bb-value-board/docs/nba/matchups.html#player-${id}`,
 };
 const EDGE = document.documentElement.classList.contains("edge-look");
 
@@ -268,14 +271,27 @@ function egForm(el, g, a, h) {
 
 // Players tonight: the value board's projection against each player's season average.
 let EG_PL_SIDE = "home";
+// The players with a Matchup grades page tonight (regulars, 18+ projected minutes), by id.
+let EG_GRADE_IDS = null;
+function egGradeIds() {
+  if (!EG_LG.grades) return Promise.resolve(new Set());
+  return EG_GRADE_IDS || (EG_GRADE_IDS = fetch(EG_LG.grades, { cache: "no-cache" })
+    .then(r => r.ok ? r.json() : { players: [] })
+    .then(d => new Set((d.players || []).map(p => String(p.id))))
+    .catch(() => new Set()));
+}
 function egPlayers(el, g, a, h) {
   const b = boardGame(g);
   if (!b || !b.players || !(b.players.away || []).length && !(b.players.home || []).length) { el.hidden = true; return; }
   const MX = { points: 40, rebounds: 14, assists: 12 }, NM = { points: "Points", rebounds: "Rebounds", assists: "Assists" };
+  let ids = new Set();
+  const name = p => ids.has(String(p.id)) && EG_LG.gradePage
+    ? `<a class="eg-pl-link" href="${EG_LG.gradePage(p.id)}" title="Open ${escapeHtml(p.name)}'s matchup grades">${escapeHtml(p.name)} <span aria-hidden="true">›</span></a>`
+    : `<b>${escapeHtml(p.name)}</b>`;
   const draw = () => {
     const ps = (b.players[EG_PL_SIDE] || []).slice(0, 8);
     const out = egOutSide(b, EG_PL_SIDE);
-    el.querySelector(".eg-pl-body").innerHTML = `<div class="eg-pl">${ps.map(p => `<div class="r"><div class="who"><b>${escapeHtml(p.name)}</b></div><div class="min">${Number(p.minutes).toFixed(0)}<small>min</small></div>
+    el.querySelector(".eg-pl-body").innerHTML = `<div class="eg-pl">${ps.map(p => `<div class="r"><div class="who">${name(p)}</div><div class="min">${Number(p.minutes).toFixed(0)}<small>min</small></div>
       <div class="st">${["points", "rebounds", "assists"].map(k => {
         const pr = p[k], av = p.avg ? p.avg[k] : null;
         if (pr == null) return "<div></div>";
@@ -299,6 +315,7 @@ function egPlayers(el, g, a, h) {
     draw();
   });
   draw();
+  egGradeIds().then(set => { ids = set; if (set.size) draw(); });
 }
 
 // The line three ways: the season ratings, the market, and the value board's model.
