@@ -14,6 +14,7 @@ const EG_LG = {
   // tonight's Matchup grades: player names link to their page there when they have one
   grades: "/bb-value-board/docs/nba/matchups.json",
   gradePage: id => `/bb-value-board/docs/nba/matchups.html#player-${id}`,
+  rawModelTotal: false,   // the model's raw total is not shown (bb-value-board decision 0.4, Dec 3, 2026)
 };
 const EDGE = document.documentElement.classList.contains("edge-look");
 
@@ -328,7 +329,8 @@ function egLine(el, g, a, h) {
   ];
   const big = Math.max(6, ...lines.filter(l => l.v != null).map(l => Math.ceil(Math.abs(l.v) + 1)));
   const x = v => 50 + 48 * v / big;
-  const total = b ? (b.projection_total != null ? b.projection_total : b.total != null ? Number(b.total).toFixed(1) : null) : null;
+  // "Model total" is the board's projection (the market total); the raw model total only where EG_LG allows it
+  const total = b ? (b.mkt_total != null && b.projection_total != null ? b.projection_total : EG_LG.rawModelTotal && b.total != null ? Number(b.total).toFixed(1) : null) : null;
   el.innerHTML = `<h2 class="wgb-panel-h">The line, three ways</h2>
     <div class="eg-lkey"><span><i class="rt"></i>Ratings</span><span><i class="mk"></i>Market</span>${model != null ? `<span><i class="md"></i>Model</span>` : ""}</div>
     <div class="eg-ltrack" aria-hidden="true"><span class="z" style="left:50%"></span>
