@@ -39,6 +39,12 @@ convention changes. The rules follow the NFL and CFB dashboards'.
   the NBA and college sites except the `LG` settings at the top of `insights.js`; change both sites
   together. Every claim on the page about what matters cites a source on How to Read Matchups.
 
+- **Model total (Dec 4, 2026; bb-value-board decision 0.4, fix A6).** "Model total" shows the board's
+  `projection_total` only when a market total is posted (it is then the line); with no line it is
+  blank. The model's raw `total` is shown only where the settings block allows it (`LG.rawModelTotal`
+  in `insights.js`, `EG_LG.rawModelTotal` in `edge.js`): false on the NBA site, true on the college
+  site.
+
 - **The shared page frame (Nov 28, 2026).** Step 3 of the one-page-frame plan (CFB/NFL Model project
   doc `claude/plan-one-page-frame-2026-11-28.md`); the rules and styles are rhyman7.github.io's
   `DESIGN.md` and `/site.css`. Read `DESIGN.md` before changing a page's layout. Every page has
