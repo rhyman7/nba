@@ -49,8 +49,11 @@ convention changes. The rules follow the NFL and CFB dashboards'.
   doc `claude/plan-one-page-frame-2026-11-28.md`); the rules and styles are rhyman7.github.io's
   `DESIGN.md` and `/site.css`. Read `DESIGN.md` before changing a page's layout. Every page has
   `<body data-frame="1">`, a link to `/site.css` after `nba.css`, `<main id="app" class="wgb-page">`
-  and the title block (`wgb-title`: "Basketball · NBA", the page's `h1.wgb-h1`, one sentence, and
-  the link to How to Read Matchups). Titles are sentence case and name the page ("NBA matchups,
+  and the title block (`wgb-title`: "Stats · NBA" ("Learn · NBA" on How to read), the page's
+  `h1.wgb-h1` and one sentence; Dec 16, 2026, step 3 of the two-part redesign). No "New here?" link:
+  the site bar's Learn tab holds How to read. Tonight and the matchup page carry a "Matchup grades
+  for tonight ›" link (`wgb-how` placement) to `/bb-value-board/docs/nba/matchups.html`, which the bar
+  files under Stats (Ryan, Dec 12, 2026). Titles are sentence case and name the page ("NBA matchups,
   tonight", a matchup by its two teams).
   - **No header row of its own on screen.** The page's `<header class="topbar">` stays in the
     markup, hidden on screen once the site bar is on the page, and **still prints as before**.
