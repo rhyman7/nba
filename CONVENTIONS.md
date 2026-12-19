@@ -3,12 +3,23 @@
 Read this before changing anything in this repo, and update it in the same pull request whenever a
 convention changes. The rules follow the NFL and CFB dashboards'.
 
+## How changes get made
+
 - Live site: GitHub Pages from `main`, repo root.
-- **Pull requests, merged after checks.** `main` is the live site. Hand changes go through a pull
-  request (one topic per PR): run the checks below, then merge (squash). Tell Ryan what went live.
+- **Pull requests, merged by Ryan (Dec 18, 2026).** `main` is the live site. Hand changes go
+  through a pull request (one topic per PR): run the checks below, then leave it for Ryan to merge:
+  his merge is the approval. Tell him in a line or two what it changes, with the PR link, and say so
+  if a check fails. The one exception is a scheduled task, which merges its own data-file pull
+  requests under its task file once the checks pass. Until Dec 18, 2026 this bullet said "then
+  merge (squash)" (review item B4).
+- **After merging**, confirm the Pages deploy for the merge commit succeeded and load the live
+  pages changed. If something broke, revert right away (a revert PR, merged the same way) and tell
+  Ryan.
 - **Automated commits straight to `main`:** only the **Rebuild NBA data** Action (`data/`).
 - **Ask first** if anything is unclear or a change could break the live site.
 - **Out of scope here:** prediction and betting-model work belongs in rhyman7/bb-value-board.
+## Site rules
+
 - **Look.** Keep `style.css` identical to the football sites' file; put basketball-only styles in
   `nba.css`. Team colors live in `teamcolors.js` (ESPN abbreviations).
 - **Writing on the page.** Plain words, full sentences, no jargon a casual fan wouldn't know without
