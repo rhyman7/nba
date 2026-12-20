@@ -150,6 +150,16 @@ grades feed (`matchups.json`) has him: regulars projected for 18+ minutes. Other
 Set in the `EG_LG` block (`grades`, `gradePage`); college has neither, so its copy of `edge.js` needs
 the same code with those two left out (not yet copied to rhyman7/cbb).
 
+## Game order: finished games last (Dec 20, 2026)
+
+- Tonight's games (`renderDay`) show live games first ("Live now"), then the games still to play
+  by tip-off, then a **Final** group with every finished game (by tip-off). A game is finished
+  when ESPN's live feed says so (`state === "post"`) or the data file has its final score. It moves
+  down as soon as the live feed marks it over. When every game shown is over (a past day), there
+  is no Final group and the day keeps its tip-off groups. The +EDGE cards and the printed rows use
+  the same order. Ryan's call, Dec 20, 2026. Same rule on the other basketball site and both
+  football sites: change all four together.
+
 ## Branch cleanup (Dec 17, 2026)
 
 Merged branches are not deleted automatically. To clear them, run the **Delete merged branches** Action (`delete-merged-branches.yml`) by hand from the Actions tab: leave "dry_run" ticked first to see the list, then run it again unticked. It deletes a branch only when every commit on it is already in main, or its head is the exact commit a merged pull request came from. It never touches main, gh-pages, a branch with an open pull request, or a branch in its "keep" input (default `shadow-log history-pull`: branches a workflow writes to or is started by). A deleted branch whose pull request merged can be restored from the PR page. Same workflow as rhyman7/fb-value-board, nfl, cfb and the hub, plus the "keep" input (audit item U31).

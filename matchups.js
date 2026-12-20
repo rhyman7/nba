@@ -1,5 +1,5 @@
-// The board: every game on the day in view, grouped by tip-off time, with live scores and the
-// current line from ESPN (live.js). index.html?date=YYYY-MM-DD shows another day on the strip.
+// The board: every game on the day in view, grouped by tip-off time (live games first, finished
+// games last), with live scores and the current line from ESPN (live.js). index.html?date=YYYY-MM-DD shows another day on the strip.
 const gameList = document.getElementById("gameList");
 
 init();
@@ -59,13 +59,18 @@ function renderDay(allGames) {
   const groups = [];
   const live = games.filter(g => (liveFor(g) || {}).state === "in");
   if (live.length) groups.push({ label: "Live now", live: true, games: live });
+  // finished games go to a Final group at the bottom, so the next games are on top
+  // (not when every game is over, as on a past day: then the tip-off groups stay)
+  let finals = games.filter(g => !live.includes(g) && (isFinal(g) || (liveFor(g) || {}).state === "post"));
+  if (finals.length === games.length - live.length) finals = [];
   const fmtTime = d => d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
-  games.filter(g => !live.includes(g)).slice().sort((a, b) => gameStart(a) - gameStart(b)).forEach(g => {
+  games.filter(g => !live.includes(g) && !finals.includes(g)).slice().sort((a, b) => gameStart(a) - gameStart(b)).forEach(g => {
     const key = g.timeValid ? fmtTime(gameStart(g)) : "Time TBD";
     let grp = groups[groups.length - 1];
     if (!grp || grp.live || grp.key !== key) groups.push(grp = { key, label: key, games: [] });
     grp.games.push(g);
   });
+  if (finals.length) groups.push({ label: "Final", final: true, games: finals.slice().sort((a, b) => gameStart(a) - gameStart(b)) });
   const rows = `
     <div class="board-cols" aria-hidden="true"><span>Away</span><span></span><span>Home</span><span>Spread</span><span>Total</span><span>Implied score</span><span>Where</span></div>`
     + groups.map(grp => `

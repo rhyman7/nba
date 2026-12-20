@@ -6,7 +6,7 @@ Head to Head rank bars, with basketball stats in place of football ones.
 
 ## Pages
 
-- **Tonight's Matchups** (`index.html`): every game on the day's slate, grouped by tip-off time.
+- **Tonight's Matchups** (`index.html`): every game on the day's slate, grouped by tip-off time (live games first, finished games last).
   Each row has both teams (record and adjusted net rating), the spread, the total, implied team
   totals, the arena and TV. B2B marks a team on the second night of a back-to-back; "3d rest" a team
   with three or more days off. A line that has moved since the morning shows what it opened at.
