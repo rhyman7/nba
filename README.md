@@ -57,7 +57,11 @@ python scripts/check_data.py
 python -m http.server 8000          # then open http://localhost:8000
 ```
 
-## Not yet
+## What comes from the value board, and what isn't here
 
-Injury reports, player props, the daily matchup report and PDFs, and the value board's
-projections (a separate repo, rhyman7/bb-value-board) come in later phases.
+(Rewritten Dec 29, 2026, second review F44: this section was "Not yet" and listed things that now exist.)
+
+- **Here now, read from the value board's feed** (rhyman7/bb-value-board, `docs/feed/nba.json`, same
+  site): each matchup page's "Model and injuries" block, with the board's projection and the injury
+  news for the game, and the "Full model breakdown" link to the board's game page.
+- **On the value board, not here:** player props and the daily matchup report PDF.
