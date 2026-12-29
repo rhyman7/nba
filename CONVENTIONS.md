@@ -27,6 +27,18 @@ convention changes. The rules follow the NFL and CFB dashboards'.
 
 ## Checks before merging
 
+- **Smoke test (second review F36, Dec 29, 2026).** `python scripts/smoke.py` loads the pages listed in
+  `smoke.json` in headless Chromium, from this checkout, and fails on a script error, a missing
+  script or stylesheet, a table with too few rows, or "undefined"/"NaN" showing on a page. The
+  **Smoke test** Action (`smoke.yml`) runs it on every pull request and on `main` when a merge
+  changes page code; data-only commits don't start it. A red run on a pull request means don't
+  merge. It loads `index.html`, the first game's `matchup.html`, `ratings.html`, `compare.html` and `how-to-read.html`. From the matchup page it also opens the "Full model breakdown" link on the live board (`/bb-value-board/docs/nba/game.html?id=`) and fails if the board says the game is not there, the dead link of second review F12.
+  If a page is added, renamed or removed, or an element it checks is renamed, update `smoke.json` in
+  the same change. A day with no games passes: the games list may be its "no games" note, and a
+  `follow` marked `optional` is skipped, with a line saying so, when there is no game to open.
+  `scripts/smoke.py` is the same file in rhyman7/nfl, rhyman7/cfb, rhyman7/nba, rhyman7/cbb,
+  rhyman7/fb-value-board, rhyman7/bb-value-board and rhyman7.github.io: change it in all seven.
+
 1. `python scripts/build_data.py` and `python scripts/check_data.py` pass.
 2. Serve the folder (`python -m http.server`) and load `index.html`, one `matchup.html?game=<id>`,
    `ratings.html`, `compare.html` and `how-to-read.html` headlessly at 1280 and 390 wide: no page
