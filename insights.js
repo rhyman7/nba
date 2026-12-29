@@ -10,7 +10,7 @@ const LG = {
   close: 5,            // a "close game": decided by this many points or fewer, or overtime
   luckWins: 2,         // flag a record this many wins off its scoring margin
   feed: "/bb-value-board/docs/feed/nba.json",
-  boardGame: "/bb-value-board/docs/nba/game.html?game=",
+  boardGame: "/bb-value-board/docs/nba/game.html?id=",
   college: false,
   // the model's raw total is not shown (bb-value-board decision 0.4, Dec 3, 2026): "Model total" is
   // the board's projection, which is the market total, and is blank when no total is posted
