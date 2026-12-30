@@ -4,6 +4,7 @@
   {"path": "index.html", "need": {"#wgb-bar .wgb-two a": 4, "main.wgb-page .wgb-title .wgb-h1": 1, "#wgb-foot a": 2, "#pageControls > *": 3, "#teamSearch": 1, "#confFilter > *": 2, "a.game-row, #gameList .empty-note": 1}, "follow": {"link": "a.game-row", "optional": true, "need": {"#wgb-bar .wgb-two a": 4, "main.wgb-page .wgb-title .wgb-h1": 1, "#wgb-foot a": 2, "#gameHeader > *": 3, "#breakdown > *": 5, "#edges table tbody tr": 2, "#teamCards table tbody tr": 10, ".eg-jump a": 4}, "follow": {"link": "a[href^='/bb-value-board/docs/nba/game.html']", "optional": true, "need": {"#wgb-bar .wgb-two a": 4, "#page section": 3, "#page table tbody tr": 10}}}},
   {"path": "ratings.html", "need": {"#wgb-bar .wgb-two a": 4, "main.wgb-page .wgb-title .wgb-h1": 1, "#wgb-foot a": 2, "#ratingsTable tbody tr": 30}},
   {"path": "compare.html", "need": {"#wgb-bar .wgb-two a": 4, "main.wgb-page .wgb-title .wgb-h1": 1, "#wgb-foot a": 2, "#team1Select option": 30, "#teamCards table tbody tr": 10}},
-  {"path": "how-to-read.html", "need": {"#wgb-bar .wgb-two a": 4, "main.wgb-page .wgb-title .wgb-h1": 1, "#wgb-foot a": 2, "section": 5}}
+  {"path": "how-to-read.html", "need": {"#wgb-bar .wgb-two a": 4, "main.wgb-page .wgb-title .wgb-h1": 1, "#wgb-foot a": 2, "section": 5}},
+  {"path": "404.html", "need": {".wgb-h1": 1, ".nf-go a": 3, "#wgb-bar a": 8}}
  ]
 }

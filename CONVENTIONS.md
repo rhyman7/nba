@@ -18,6 +18,8 @@ convention changes. The rules follow the NFL and CFB dashboards'.
 - **Automated commits straight to `main`:** only the **Rebuild NBA data** Action (`data/`).
 - **Ask first** if anything is unclear or a change could break the live site.
 - **Out of scope here:** prediction and betting-model work belongs in rhyman7/bb-value-board.
+- **Page not found (`404.html`, second review F48, Dec 30, 2026; Ryan's OK).** A copy of the home repo's `404.html` (rhyman7/rhyman7.github.io), word for word. GitHub Pages serves a project site's own copy for a wrong address under this site, and GitHub's plain page without one. Every path in it starts at the site root. Change the home repo's file first, then copy it to nfl, cfb, nba, cbb, fb-value-board, bb-value-board and prop-ladder (`docs/404.html` there). The smoke test loads it.
+
 ## Site rules
 
 - **Look.** Keep `style.css` identical to the football sites' file; put basketball-only styles in
