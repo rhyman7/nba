@@ -75,7 +75,8 @@ function egGameCard(g) {
     if (L && (L.state === "in" || L.state === "post") && L[key]) { sc = L[key].score; oc = L[other] ? L[other].score : null; }
     if (sc != null) right = `<span class="eg-score${done && oc != null && sc < oc ? " lost" : ""}">${sc}</span>`;
     else if (ln && (ln.pick || ln.fav)) right = `<span class="eg-ln">${ln.pick ? "PK" : ln.fav === key ? MINUS + ln.spread : "+" + ln.spread}</span>`;
-    const name = t ? EG_LG.name(t) : g[key + "Name"] || g[key];
+    const seed = g.post && g.post[key + "Seed"];     // the NCAA tournament's seed, in place of the AP rank
+    const name = t ? (seed ? `${seed} ${t.team}` : EG_LG.name(t)) : g[key + "Name"] || g[key];
     const sub = !t ? "" : sc != null || dayMode() === "past" ? fmtRecord(t) : EG_LG.sub(t);
     return `<div class="eg-team" style="${teamVars(g[key])}">${egChip(g[key])}<div class="eg-tn"><b>${escapeHtml(name)}${sc == null ? egRest(g, key) : ""}</b><small>${escapeHtml(sub)}</small></div>${right}</div>`;
   };
@@ -97,11 +98,12 @@ function egGameCard(g) {
     if (out.length) rows.push(`<div class="eg-out"><b>Out:</b> ${out.map(escapeHtml).join(", ")}</div>`);
     strip = `<div class="eg-strip">${rows.join("")}</div>`;
   }
-  const where = [g.arena, g.tv, g.note, g.altitude ? "Altitude" : null].filter(Boolean).join(" · ");
+  const post = g.post ? [g.post.name, g.post.tag].filter(Boolean).join(" · ") : "";   // a postseason game's label
+  const where = [g.arena, g.tv, post ? null : g.note, g.altitude ? "Altitude" : null].filter(Boolean).join(" · ");
   const upcoming = dayMode() === "upcoming" && !started;
   return `<a class="eg-card${isLive ? " live" : ""}${upcoming ? " upcoming" : ""}" href="matchup.html?game=${encodeURIComponent(g.id)}">
     <div class="eg-top">${status}<span>${done ? "Box score" : "Matchup"} ›</span></div>
-    ${side("away")}${side("home")}${strip}
+    ${post ? `<div class="eg-post">${escapeHtml(post)}</div>` : ""}${side("away")}${side("home")}${strip}
     ${where ? `<div class="eg-where">${escapeHtml(where)}</div>` : ""}
   </a>`;
 }
