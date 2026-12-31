@@ -166,6 +166,9 @@ the same code with those two left out (not yet copied to rhyman7/cbb).
 
 ## Game order: finished games last (Dec 20, 2026)
 
+- Live scores are read through `liveFor` in `common.js`, never `LIVE[id].home` or `.away` directly: on a neutral floor
+  ESPN can swap which team it lists as home, and `liveFor` puts each score on the right team (Dec 31, 2026; same on the
+  college site).
 - Tonight's games (`renderDay`) show live games first ("Live now"), then the games still to play
   by tip-off, then a **Final** group with every finished game (by tip-off). A game is finished
   when ESPN's live feed says so (`state === "post"`) or the data file has its final score. It moves

@@ -107,9 +107,16 @@ function initDateNav() {
 
 /* ---------------- games and lines ---------------- */
 
-const LIVE = {};    // { [id]: { state, detail, away: {score}, home: {score} } }, from live.js
+const LIVE = {};    // { [id]: { state, detail, away: {abbr, score}, home: {abbr, score} } }, from live.js; read it with liveFor
 const LINES = {};   // { [id]: { details: "BOS -6.5", total: 221.5 } }, from live.js
-function liveFor(g) { return LIVE[g.id] || null; }
+// ESPN's live entry for a game, with each score on the right team: on a neutral floor ESPN can swap which
+// team it lists as home after data.json was built, so the sides are turned round when the names say so.
+function liveFor(g) {
+  const L = LIVE[g.id];
+  if (!L) return null;
+  const swapped = !!L.away && !!L.home && L.away.abbr === g.home && L.home.abbr === g.away;
+  return swapped ? { ...L, away: L.home, home: L.away } : L;
+}
 function team(abbr) { return DATA.teams[abbr] || null; }
 function gamesOn(d) { return (DATA.games || []).filter(g => g.date === d); }
 function findGame(id) { return (DATA.games || []).find(g => g.id === id) || null; }
