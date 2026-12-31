@@ -31,6 +31,8 @@
   .eg-card.live { border-color: rgba(255, 107, 107, 0.6); }
   .eg-top { display: flex; justify-content: space-between; gap: 8px; padding: 10px 14px 4px; font-size: 13px; color: var(--wgb-dim); font-weight: 600; }
   .eg-top b { color: var(--wgb-text); font-weight: 700; }
+  .eg-post { justify-self: start; margin: 2px 14px 4px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    background: var(--wgb-raised); border: 1px solid var(--wgb-border); }
   .eg-live { display: inline-flex; align-items: center; gap: 6px; }
   .eg-team { display: grid; grid-template-columns: minmax(40px, auto) minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 14px;
     background: linear-gradient(90deg, color-mix(in srgb, var(--tc) 26%, transparent), transparent 60%); }
