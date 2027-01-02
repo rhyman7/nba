@@ -129,6 +129,7 @@ by page with `main` and is identical.
   switch (Ratings, Four Factors, Shooting and luck; the team, conference, W-L and Adj. net always
   show) and a bar in the Adj. net cell. The column groups are matched by header text in `GROUPS`:
   a column added or renamed in `ratings.js` needs its name there too.
+  On a phone the team link fills its row, 40 px tall, so it is easy to tap (L7, Jan 2, 2027).
 - **Compare:** a "Who has the edge" bar counting the Edge column of both head-to-head panels.
 - **How to read:** the page's own lists drawn as cards (the 60-second version numbered, "What is
   mostly noise" tagged), the contents as chips, the glossary as a table, and a Four Factors weight
