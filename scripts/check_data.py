@@ -25,6 +25,13 @@ wins = sum(t["record"]["w"] for t in teams.values())
 losses = sum(t["record"]["l"] for t in teams.values())
 if wins != losses or wins != d["gamesCounted"]:
     fail.append(f"wins {wins}, losses {losses}, games {d['gamesCounted']} don't agree")
+# defense by position: ranks within the site's own teams, and the groups never add to more than was allowed (L24)
+for a, t in teams.items():
+    vp = t.get("vsPos") or {}
+    if any(v["rank"] > len(teams) for v in vp.values()):
+        fail.append(f"{a}: defense by position ranked past {len(teams)}")
+    if t["games"] and sum(v["pts"] for v in vp.values()) > t["defense"]["papg"] + 0.5:
+        fail.append(f"{a}: points by position add to more than the points allowed")
 slate = [g for g in d["games"] if g["date"] == d["slateDate"]]
 if not slate:
     fail.append("no games on the slate date")

@@ -158,6 +158,11 @@ compared page by page with `main` and are identical).
 - The win chance and model line are the value board's (`win_prob`, `projection`), always labelled
   as the model's, next to the note that it has not beaten the closing line.
 
+**Schedule strength and defense by position (Outstanding tracker L24, Jan 2, 2027).** SoS is the average SRS of the
+opponents played, one per game, not SRS minus the average margin. Defense by position divides by every game, so a game
+with no such player counts as 0. `check_data.py` fails a build that breaks the totals. rhyman7/cbb works the same way,
+with forwards and centers in one group.
+
 **Player links (Nov 30, 2026).** On the matchup page, each name under "Players tonight" links to that
 player's page in Matchup grades (`/bb-value-board/docs/nba/matchups.html#player-<id>`) when tonight's
 grades feed (`matchups.json`) has him: regulars projected for 18+ minutes. Others stay plain text.
