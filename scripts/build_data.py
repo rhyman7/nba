@@ -207,7 +207,7 @@ def summarize_teams(g, sched):
                 "srs": r1(osrs + dsrs),
                 "osrs": r1(osrs),
                 "dsrs": r1(dsrs),
-                "sos": r1(osrs + dsrs - mov),
+                "sos": None,        # filled in below, once every team is rated
             },
             "offense": {
                 "ppg": r1(t.team_score.mean()),
@@ -255,6 +255,11 @@ def summarize_teams(g, sched):
                 for x in t.itertuples()
             ],
         }
+    # strength of schedule: the average rating (SRS) of the opponents played, one per game. Until Jan 2, 2027
+    # it was SRS minus the average margin, which also carried home court and the ratings' shrinkage (L24)
+    for a in abbrs:
+        opps = g.loc[g.team_abbreviation == a, "opponent_team_abbreviation"]
+        teams[a]["record"]["sos"] = r1(float(np.mean([o_pts[o] + d_pts[o] for o in opps])))
     league = {
         "ortg": r1(100 * g.team_score.sum() / g.poss.sum()),
         "pace": r1(g.pace48.mean()),
@@ -349,7 +354,11 @@ def defense_vs_position(pb, teams):
         pb[c] = pd.to_numeric(pb[c], errors="coerce").fillna(0)
     by = (pb.groupby(["opponent_team_abbreviation", "game_id", "athlete_position_abbreviation"])
           [["points", "rebounds", "assists", "three_point_field_goals_made"]].sum().reset_index())
-    avg = by.groupby(["opponent_team_abbreviation", "athlete_position_abbreviation"]).mean(numeric_only=True)
+    # per game over every game, so a night the opponent used no center counts as 0 to centers (L24, Jan 2, 2027)
+    games = pb.groupby("opponent_team_abbreviation")["game_id"].nunique()
+    stats = ["points", "rebounds", "assists", "three_point_field_goals_made"]
+    avg = by.groupby(["opponent_team_abbreviation", "athlete_position_abbreviation"])[stats].sum()
+    avg = avg.div(games, axis=0, level=0)
     for pos in ["G", "F", "C"]:
         sub = avg.xs(pos, level=1) if pos in avg.index.get_level_values(1) else None
         if sub is None:

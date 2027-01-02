@@ -37,7 +37,8 @@ box scores, player box scores; no key needed) and writes `data/data.json`:
 - **Adjusted ratings**: a ridge regression over every game at once (offense, defense and home
   court), on points per 100 possessions (Adj. ratings) and on points (SRS, OSRS, DSRS).
 - **Players**: per-game averages, last-5 scoring and the last 15 games for each team's top ten by minutes.
-- **Defense by position**: what opposing guards, forwards and centers score per game.
+- **Defense by position**: what opposing guards, forwards and centers score per game, over
+  every game (a game with no such player counts as 0). **SoS** is the average SRS of the opponents played.
 - **Schedule**: three days back and six ahead of the slate, with rest days, games in the last
   seven days, and ESPN's line when the build can reach ESPN. The first line of the day is kept
   as `lineOpen`.
