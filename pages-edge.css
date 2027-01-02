@@ -26,6 +26,8 @@
   html.edge-look .ratings-table[data-pg="core"] [data-g]:not([data-g="core"]),
   html.edge-look .ratings-table[data-pg="ff"] [data-g]:not([data-g="ff"]),
   html.edge-look .ratings-table[data-pg="luck"] [data-g]:not([data-g="luck"]) { display: none; }
+  /* On a phone the team link fills its row, so it is easy to tap; the row itself stays the same height (L7). */
+  @media (max-width: 760px) { html.edge-look .ratings-table .pace-team a { display: inline-flex; align-items: center; min-height: 40px; margin: -7px 0; } }
   html.edge-look .ratings-table td.pe-netc { min-width: 150px; font-weight: 700; }
   .pe-nb { display: inline-block; position: relative; width: 84px; height: 8px; margin-left: 10px; vertical-align: 1px; border-radius: 99px; background: var(--wgb-raised); }
   .pe-nb::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: #3a4566; }
